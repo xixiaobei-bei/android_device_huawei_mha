@@ -1,0 +1,20 @@
+# device/huawei/mha/recovery.fstab
+# 所有路径均来自你的 /dev/block/bootdevice/by-name/
+
+# <mount point>   <type>   <device>                         <flags>
+/system           ext4     /dev/block/bootdevice/by-name/system          flags=backup=1;wipeingui;display="System"
+/vendor           ext4     /dev/block/bootdevice/by-name/vendor          flags=backup=1;wipeingui;display="Vendor"
+/cache            ext4     /dev/block/bootdevice/by-name/cache           flags=backup=1;wipeingui;display="Cache"
+/data             ext4     /dev/block/bootdevice/by-name/userdata        flags=backup=1;wipeingui;encryptable;display="Data";fsflags=noatime,nodiratime,nosuid,nodev,noauto_da_alloc,discard,journal_async_commit,errors=panic
+/misc             emmc     /dev/block/bootdevice/by-name/misc
+/boot             emmc     /dev/block/bootdevice/by-name/kernel          flags=backup=1;display="Kernel"
+/recovery         emmc     /dev/block/bootdevice/by-name/recovery_ramdisk flags=display="Recovery"
+/odm              ext4     /dev/block/bootdevice/by-name/odm             flags=backup=1;wipeingui;display="ODM"
+/preload          ext4     /dev/block/bootdevice/by-name/preload         flags=backup=1;wipeingui;display="Preload"
+/product          ext4     /dev/block/bootdevice/by-name/product         flags=backup=1;wipeingui;display="Product"
+/cust             ext4     /dev/block/bootdevice/by-name/cust            flags=backup=1;wipeingui;display="Cust"
+/persist          ext4     /dev/block/bootdevice/by-name/persist         flags=display="Persist";backup=1
+/oeminfo          emmc     /dev/block/bootdevice/by-name/oeminfo         flags=display="OEMinfo";backup=1
+/modem            emmc     /dev/block/bootdevice/by-name/modem_fw        flags=display="Modem";backup=1
+/vbmeta           emmc     /dev/block/bootdevice/by-name/vbmeta          flags=display="Vbmeta";backup=1
+/splash           emmc     /dev/block/bootdevice/by-name/splash2         flags=display="Splash";backup=1
